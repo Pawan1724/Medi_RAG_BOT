@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Healthcare Dashboard</title>
+  <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/387/387569.png">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyCzO2RSpKN9H0Ne39dVxWFoCkIDP5kVOmw&libraries=places"></script>
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    }
+  </script>
+  <style>
+    .animate-fade-in {
+      animation: fadeIn 0.6s ease-in-out;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    #map {
+      border: 2px solid #3b82f6;
+      transition: all 0.5s ease;
+    }
+    .dashboard-card {
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .dashboard-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body class="bg-gray-100 text-gray-800 font-sans min-h-screen">
+
+  <!-- Mobile Header -->
+  <header class="md:hidden bg-blue-600 text-white p-4 flex justify-between items-center">
+    <h1 class="text-xl font-bold">Medical Chat Bot</h1>
+    <button onclick="toggleMenu()" class="focus:outline-none text-white">☰</button>
+  </header>
+
+  <!-- Mobile Menu -->
+  <div id="mobileMenu" class="hidden md:hidden bg-white shadow-md p-4 space-y-2">
+    <a href="/profile" class="block text-blue-600 font-semibold">🧑‍⚕️ Profile</a>
+    <a href="/chat" class="block text-purple-500">💬 Chatbot</a>
+    <a href="/image_analyzer" class="block text-blue-500">🩻 Image Analyzer</a>
+    <a href="tel:7989316376" class="block text-green-600">📞 Call Caretaker</a>
+    <a href="tel:108" class="block text-red-500">🚑 Ambulance</a>
+    <a href="/logout" class="block text-red-600 font-semibold">🚪 Logout</a>
+  </div>
+
+  <div class="flex h-screen overflow-hidden">
+
+    <!-- Sidebar -->
+    <aside class="hidden md:block bg-white w-64 p-6 shadow-md flex flex-col">
+      <div class="text-center mb-6">
+        <img src="https://t3.ftcdn.net/jpg/06/19/26/46/360_F_619264680_x2PBdGLF54sFe7kTBtAvZnPyXgvaRw0Y.jpg" alt="User" class="rounded-full w-24 h-24 object-cover mx-auto mb-2">
+        <h3 class="text-lg font-bold text-gray-800">{{ user.username }}</h3>
+        <p class="text-sm text-gray-500">{{ user.email }}</p>
+      </div>
+      <nav class="flex-1 flex flex-col space-y-2">
+        <a href="/dashboard" class="flex items-center space-x-3 text-gray-700 hover:bg-blue-50 p-2 rounded-lg"><span>🏠</span><span>Dashboard</span></a>
+        <a href="/profile" class="flex items-center space-x-3 text-gray-700 hover:bg-blue-50 p-2 rounded-lg"><span>🧑‍⚕️</span><span>Profile</span></a>
+        <a href="/chat" class="flex items-center space-x-3 text-gray-700 hover:bg-blue-50 p-2 rounded-lg"><span>💬</span><span>Chatbot</span></a>
+        <a href="/image_analyzer" class="flex items-center space-x-3 text-gray-700 hover:bg-blue-50 p-2 rounded-lg"><span>🩻</span><span>Image Analyzer</span></a>
+        <a href="tel:7989316376" class="flex items-center space-x-3 text-gray-700 hover:bg-blue-50 p-2 rounded-lg"><span>📞</span><span>Call Caretaker</span></a>
+        <a href="tel:108" class="flex items-center space-x-3 text-gray-700 hover:bg-blue-50 p-2 rounded-lg"><span>🚑</span><span>Ambulance</span></a>
+      </nav>
+      <div class="mt-auto">
+        <a href="/logout" class="flex items-center space-x-3 text-red-600 hover:bg-red-50 p-2 rounded-lg"><span>🚪</span><span>Logout</span></a>
+      </div>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="flex-1 overflow-y-auto p-6 bg-blue-50">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+        <!-- Quick Access -->
+        <div class="bg-white rounded-xl shadow p-6 animate-fade-in md:col-span-3 dashboard-card">
+          <h4 class="text-lg font-semibold text-gray-700 mb-4">Quick Access</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <a href="/chat" class="bg-purple-100 p-4 rounded-lg flex items-center space-x-4 hover:bg-purple-200 transition">
+              <span class="text-3xl">💬</span>
+              <div>
+                <p class="font-bold text-purple-800">Chatbot</p>
+                <p class="text-sm text-purple-600">Ask medical questions</p>
+              </div>
+            </a>
+            <a href="/image_analyzer" class="bg-blue-100 p-4 rounded-lg flex items-center space-x-4 hover:bg-blue-200 transition">
+              <span class="text-3xl">🩻</span>
+              <div>
+                <p class="font-bold text-blue-800">Image Analyzer</p>
+                <p class="text-sm text-blue-600">Analyze medical images</p>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <!-- Patient Info -->
+        <div class="bg-white rounded-xl shadow p-6 animate-fade-in md:col-span-1 dashboard-card">
+          <div class="flex items-center space-x-4">
+            <img src="https://t3.ftcdn.net/jpg/06/19/26/46/360_F_619264680_x2PBdGLF54sFe7kTBtAvZnPyXgvaRw0Y.jpg" alt="User" class="rounded-full w-20 h-20 object-cover">
+            <div>
+              <h3 class="text-xl font-bold text-gray-800">{{ user.username }}</h3>
+              <p class="text-sm text-red-500 font-semibold">{{ user.age }} years old</p>
+              <p class="text-sm text-green-600">{{ user.gender }}</p>
+            </div>
+          </div>
+          <div class="mt-4 text-sm text-gray-600">
+            <p>📧 {{ user.email }}</p>
+            <p>📞 {{ user.mobile }}</p>
+            <p>🩸 {{ user.blood_group }}</p>
+          </div>
+        </div>
+
+        <!-- Vitals -->
+        <div class="bg-white rounded-xl shadow p-6 animate-fade-in md:col-span-2 dashboard-card">
+          <h4 class="text-lg font-semibold text-gray-700 mb-4">Vitals</h4>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div>
+              <p class="text-sm text-gray-500">❤️ Heart Rate</p>
+              <p class="text-3xl font-bold text-blue-600">88 bpm</p>
+            </div>
+            <div>
+              <p class="text-sm text-gray-500">🌡️ Temperature</p>
+              <p class="text-3xl font-bold text-red-600">38.4 °C</p>
+            </div>
+            <div>
+              <p class="text-sm text-gray-500">🩸 Blood Pressure</p>
+              <p class="text-3xl font-bold text-blue-700">90/195</p>
+            </div>
+            <div>
+              <p class="text-sm text-gray-500">🫁 O2 Saturation</p>
+              <p class="text-3xl font-bold text-green-500">97%</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Emergency & Basic Info -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 md:col-span-3">
+          <div class="bg-white rounded-xl shadow p-6 space-y-4 animate-fade-in dashboard-card">
+            <div class="text-center">
+              <p class="text-lg font-semibold text-red-600">Emergency</p>
+              <p class="text-sm text-gray-600">Make a call to caretaker for fastest treatment.</p>
+            </div>
+            <div class="flex justify-center">
+              <a href="tel:7989316376" class="bg-green-500 text-white px-6 py-2 rounded-lg shadow hover:bg-green-600 transition">📞 Call Caretaker</a>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl shadow p-6 text-center animate-fade-in dashboard-card">
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <p class="text-sm text-gray-500">Height</p>
+                <p class="text-3xl font-bold text-blue-600">{{ user.height }} cm</p>
+              </div>
+              <div>
+                <p class="text-sm text-gray-500">Weight</p>
+                <p class="text-3xl font-bold text-blue-600">{{ user.weight }} kg</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accuracy Score -->
+        <div class="bg-white rounded-xl shadow p-6 animate-fade-in md:col-span-1 dashboard-card">
+          <h4 class="text-lg font-semibold text-gray-700">🤖 Bot Accuracy Score</h4>
+          <p class="text-4xl text-center text-green-600 mt-2">94%</p>
+          <p class="text-sm text-center text-gray-500">Based on last 500 user queries</p>
+        </div>
+
+        <!-- Map -->
+        <div class="bg-white rounded-xl shadow p-6 col-span-full animate-fade-in md:col-span-2 dashboard-card">
+          <h4 class="text-lg font-semibold text-gray-700 mb-2">🏥 Nearby Hospitals</h4>
+          <div id="map" class="w-full h-64 rounded-lg"></div>
+          <ul id="hospital-list" class="mt-4 space-y-2"></ul>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+
+<script>
+    function initMap(userLocation) {
+        const map = new google.maps.Map(document.getElementById("map"), {
+            zoom: 14,
+            center: userLocation
+        });
+
+        // Search nearby hospitals
+        const service = new google.maps.places.PlacesService(map);
+        service.nearbySearch({
+            location: userLocation,
+            radius: 5000,
+            type: ['hospital']
+        }, function(results, status) {
+            if (status === google.maps.places.PlacesServiceStatus.OK) {
+                const hospitalList = document.getElementById('hospital-list');
+                results.forEach(place => {
+                    new google.maps.Marker({
+                        position: place.geometry.location,
+                        map: map,
+                        title: place.name
+                    });
+                    const listItem = document.createElement('li');
+                    listItem.textContent = place.name;
+                    hospitalList.appendChild(listItem);
+                });
+            } else {
+                alert("No hospitals found nearby or error occurred.");
+            }
+        });
+    }
+
+    function getUserLocation() {
+        if (navigator.geolocation) {
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const userLocation = {
+                        lat: position.coords.latitude,
+                        lng: position.coords.longitude
+                    };
+                    initMap(userLocation);
+                },
+                (error) => {
+                    const mapDiv = document.getElementById("map");
+                    mapDiv.innerHTML = `<p class="text-red-600 text-center p-4">⚠️ Location access denied or unavailable. Please allow location to show nearby hospitals.</p>`;
+                }
+            );
+        } else {
+            document.getElementById("map").innerHTML = `<p class="text-red-600 text-center p-4">⚠️ Geolocation is not supported by this browser.</p>`;
+        }
+    }
+
+    window.onload = getUserLocation;
+</script>
+
+
+
+</body>
+</html>

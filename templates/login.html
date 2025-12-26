@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Login</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/387/387569.png">
+    
+</head>
+<body style="margin: 0; font-family: Arial, sans-serif; background: linear-gradient(135deg, #e3f2fd, #bbdefb); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; box-sizing: border-box; overflow-x: hidden;">
+    <div style="background: #ffffff; padding: 40px; border-radius: 15px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); width: 100%; max-width: 400px; text-align: center; animation: fadeIn 1s ease-in-out;">
+        <h2 style="color: #1e88e5; font-size: 28px; margin-bottom: 30px; animation: slideInFromTop 0.5s ease-out;">Healthcare Login</h2>
+        {% if error %}
+            <div style="background: #ffcdd2; color: #b71c1c; padding: 10px; border-radius: 6px; font-size: 14px; margin-bottom: 20px;">
+                {{ error }}
+            </div>
+        {% endif %}
+
+        <form method="POST" action="/login" style="display: flex; flex-direction: column; gap: 20px;">
+            <div style="text-align: left; position: relative;">
+                <label for="username" style="color: #333; font-size: 16px; font-weight: 600; display: block; margin-bottom: 8px;">Username</label>
+                <input type="text" id="username" name="username" required style="width: 100%; padding: 12px; font-size: 16px; border: 2px solid #90caf9; border-radius: 8px; outline: none; transition: border-color 0.3s, transform 0.3s; box-sizing: border-box;" onfocus="this.style.borderColor='#1e88e5'; this.style.transform='scale(1.02)';" onblur="this.style.borderColor='#90caf9'; this.style.transform='scale(1)';">
+            </div>
+            <div style="text-align: left; position: relative;">
+                <label for="password" style="color: #333; font-size: 16px; font-weight: 600; display: block; margin-bottom: 8px;">Password</label>
+                <input type="password" id="password" name="password" required style="width: 100%; padding: 12px; font-size: 16px; border: 2px solid #90caf9; border-radius: 8px; outline: none; transition: border-color 0.3s, transform 0.3s; box-sizing: border-box;" onfocus="this.style.borderColor='#1e88e5'; this.style.transform='scale(1.02)';" onblur="this.style.borderColor='#90caf9'; this.style.transform='scale(1)';">
+                <span onclick="togglePassword()" style="position: absolute; right: 10px; top: 50px; cursor: pointer; color: #1e88e5; font-size: 14px; transition: color 0.3s;" onmouseover="this.style.color='#1565c0';" onmouseout="this.style.color='#1e88e5';">Show</span>
+            </div>
+            <button type="submit" style="background: #1e88e5; color: white; padding: 14px; font-size: 18px; border: none; border-radius: 8px; cursor: pointer; transition: background 0.3s, transform 0.3s;" onmouseover="this.style.background='#1565c0'; this.style.transform='scale(1.05)';" onmouseout="this.style.background='#1e88e5'; this.style.transform='scale(1)';">Login</button>
+        </form>
+        <p style="margin-top: 20px; color: #555; font-size: 14px; animation: fadeIn 1.5s ease-in-out;">Don't have an account? <a href="/register" style="color: #1e88e5; text-decoration: none; font-weight: 600; transition: color 0.3s;" onmouseover="this.style.color='#1565c0';" onmouseout="this.style.color='#1e88e5';">Register here</a></p>
+    </div>
+
+    <!-- Inline JavaScript for Password Toggle -->
+    <script>
+        function togglePassword() {
+            const passwordInput = document.getElementById('password');
+            const toggleText = passwordInput.nextElementSibling;
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleText.textContent = 'Hide';
+            } else {
+                passwordInput.type = 'password';
+                toggleText.textContent = 'Show';
+            }
+        }
+    </script>
+
+    <!-- Inline CSS for Animations and Responsiveness -->
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInFromTop {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            div[style*='max-width: 400px'] {
+                padding: 20px;
+                max-width: 90%;
+            }
+            h2 {
+                font-size: 24px;
+            }
+            button {
+                font-size: 16px;
+                padding: 12px;
+            }
+            input {
+                font-size: 14px;
+                padding: 10px;
+            }
+            span[onclick] {
+                top: 48px;
+                font-size: 12px;
+            }
+        }
+        @media (max-width: 400px) {
+            div[style*='max-width: 400px'] {
+                padding: 15px;
+            }
+            h2 {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+            button {
+                font-size: 14px;
+                padding: 10px;
+            }
+        }
+    </style>
+</body>
+</html>

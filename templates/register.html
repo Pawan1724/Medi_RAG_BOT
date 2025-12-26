@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Healthcare Register</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/387/387569.png">
+    
+</head>
+<body style="margin: 0; font-family: Arial, sans-serif; background: linear-gradient(135deg, #e3f2fd, #bbdefb); display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 20px; box-sizing: border-box; overflow-x: hidden; position: relative;">
+   
+    <div style="background: #ffffff; padding: 40px; border-radius: 15px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15); width: 100%; max-width: 400px; text-align: center; animation: fadeIn 1s ease-in-out; z-index: 2; position: relative;">
+        <h2 style="color: #1e88e5; font-size: 28px; margin-bottom: 30px; animation: slideInFromTop 0.5s ease-out;">Healthcare Register</h2>
+        <form method="POST" action="/register" style="display: flex; flex-direction: column; gap: 20px;" onsubmit="return validateForm()" enctype="multipart/form-data">
+            <div style="text-align: left; position: relative;">
+                <label for="username" style="color: #333; font-size: 16px; font-weight: 600; display: block; margin-bottom: 8px;">Username</label>
+                <input type="text" id="username" name="username" required style="width: 100%; padding: 12px; font-size: 16px; border: 2px solid #90caf9; border-radius: 8px; outline: none; transition: border-color 0.3s, transform 0.3s; box-sizing: border-box;" onfocus="this.style.borderColor='#1e88e5'; this.style.transform='scale(1.02)';" onblur="this.style.borderColor='#90caf9'; this.style.transform='scale(1)';">
+                <div id="username-error" style="margin-top: 8px; font-size: 14px; color: #e53935;"></div>
+            </div>
+            <div style="text-align: left; position: relative;">
+                <label for="email" style="color: #333; font-size: 16px; font-weight: 600; display: block; margin-bottom: 8px;">Email</label>
+                <input type="email" id="email" name="email" required style="width: 100%; padding: 12px; font-size: 16px; border: 2px solid #90caf9; border-radius: 8px; outline: none; transition: border-color 0.3s, transform 0.3s; box-sizing: border-box;" onfocus="this.style.borderColor='#1e88e5'; this.style.transform='scale(1.02)';" onblur="this.style.borderColor='#90caf9'; this.style.transform='scale(1)';">
+                <div id="email-error" style="margin-top: 8px; font-size: 14px; color: #e53935;"></div>
+            </div>
+            <div style="text-align: left; position: relative;">
+                <label for="mobile" style="color: #333; font-size: 16px; font-weight: 600; display: block; margin-bottom: 8px;">Mobile Number</label>
+                <input type="tel" id="mobile" name="mobile" required style="width: 100%; padding: 12px; font-size: 16px; border: 2px solid #90caf9; border-radius: 8px; outline: none; transition: border-color 0.3s, transform 0.3s; box-sizing: border-box;" onfocus="this.style.borderColor='#1e88e5'; this.style.transform='scale(1.02)';" onblur="this.style.borderColor='#90caf9'; this.style.transform='scale(1)';">
+                <div id="mobile-error" style="margin-top: 8px; font-size: 14px; color: #e53935;"></div>
+            </div>
+            <div style="text-align: left; position: relative;">
+                <label for="blood_group" style="color: #333; font-size: 16px; font-weight: 600; display: block; margin-bottom: 8px;">Blood Group</label>
+                <select id="blood_group" name="blood_group" required style="width: 100%; padding: 12px; font-size: 16px; border: 2px solid #90caf9; border-radius: 8px; outline: none; transition: border-color 0.3s, transform 0.3s; box-sizing: border-box;" onfocus="this.style.borderColor='#1e88e5'; this.style.transform='scale(1.02)';" onblur="this.style.borderColor='#90caf9'; this.style.transform='scale(1)';">
+                    <option value="" disabled selected>Select Blood Group</option>
+                    <option value="A+">A+</option>
+                    <option value="A-">A-</option>
+                    <option value="B+">B+</option>
+                    <option value="B-">B-</option>
+                    <option value="AB+">AB+</option>
+                    <option value="AB-">AB-</option>
+                    <option value="O+">O+</option>
+                    <option value="O-">O-</option>
+                </select>
+                <div id="blood-group-error" style="margin-top: 8px; font-size: 14px; color: #e53935;"></div>
+            </div>
+            <div style="text-align: left; position: relative;">
+                <label for="age" style="color: #333; font-size: 16px; font-weight: 600; display: block; margin-bottom: 8px;">Age</label>
+                <input type="number" id="age" name="age" required style="width: 100%; padding: 12px; font-size: 16px; border: 2px solid #90caf9; border-radius: 8px; outline: none; transition: border-color 0.3s, transform 0.3s; box-sizing: border-box;" onfocus="this.style.borderColor='#1e88e5'; this.style.transform='scale(1.02)';" onblur="this.style.borderColor='#90caf9'; this.style.transform='scale(1)';">
+                <div id="age-error" style="margin-top: 8px; font-size: 14px; color: #e53935;"></div>
+            </div>
+            <div style="text-align: left; position: relative;">
+                <label for="gender" style="color: #333; font-size: 16px; font-weight: 600; display: block; margin-bottom: 8px;">Gender</label>
+                <select id="gender" name="gender" required style="width: 100%; padding: 12px; font-size: 16px; border: 2px solid #90caf9; border-radius: 8px; outline: none; transition: border-color 0.3s, transform 0.3s; box-sizing: border-box;" onfocus="this.style.borderColor='#1e88e5'; this.style.transform='scale(1.02)';" onblur="this.style.borderColor='#90caf9'; this.style.transform='scale(1)';">
+                    <option value="" disabled selected>Select Gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+                <div id="gender-error" style="margin-top: 8px; font-size: 14px; color: #e53935;"></div>
+            </div>
+            <div style="text-align: left; position: relative;">
+                <label for="height" style="color: #333; font-size: 16px; font-weight: 600; display: block; margin-bottom: 8px;">Height (cm)</label>
+                <input type="number" id="height" name="height" required style="width: 100%; padding: 12px; font-size: 16px; border: 2px solid #90caf9; border-radius: 8px; outline: none; transition: border-color 0.3s, transform 0.3s; box-sizing: border-box;" onfocus="this.style.borderColor='#1e88e5'; this.style.transform='scale(1.02)';" onblur="this.style.borderColor='#90caf9'; this.style.transform='scale(1)';">
+            </div>
+            <div style="text-align: left; position: relative;">
+                <label for="weight" style="color: #333; font-size: 16px; font-weight: 600; display: block; margin-bottom: 8px;">Weight (kg)</label>
+                <input type="number" id="weight" name="weight" required style="width: 100%; padding: 12px; font-size: 16px; border: 2px solid #90caf9; border-radius: 8px; outline: none; transition: border-color 0.3s, transform 0.3s; box-sizing: border-box;" onfocus="this.style.borderColor='#1e88e5'; this.style.transform='scale(1.02)';" onblur="this.style.borderColor='#90caf9'; this.style.transform='scale(1)';">
+            </div>
+            <div style="text-align: left; position: relative;">
+                <label for="profile_image" style="color: #333; font-size: 16px; font-weight: 600; display: block; margin-bottom: 8px;">Profile Image</label>
+                <input type="file" id="profile_image" name="profile_image" accept="image/*" required style="width: 100%; padding: 12px; font-size: 16px; border: 2px solid #90caf9; border-radius: 8px; outline: none; transition: border-color 0.3s, transform 0.3s; box-sizing: border-box;" onfocus="this.style.borderColor='#1e88e5'; this.style.transform='scale(1.02)';" onblur="this.style.borderColor='#90caf9'; this.style.transform='scale(1)';">
+            </div>
+            <div style="text-align: left; position: relative;">
+                <label for="password" style="color: #333; font-size: 16px; font-weight: 600; display: block; margin-bottom: 8px;">Password</label>
+                <input type="password" id="password" name="password" required style="width: 100%; padding: 12px; font-size: 16px; border: 2px solid #90caf9; border-radius: 8px; outline: none; transition: border-color 0.3s, transform 0.3s; box-sizing: border-box;" onfocus="this.style.borderColor='#1e88e5'; this.style.transform='scale(1.02)';" onblur="this.style.borderColor='#90caf9'; this.style.transform='scale(1)';" onkeyup="checkPasswordStrength()">
+                <span onclick="togglePassword('password')" style="position: absolute; right: 10px; top: 50px; cursor: pointer; color: #1e88e5; font-size: 14px; transition: color 0.3s;" onmouseover="this.style.color='#1565c0';" onmouseout="this.style.color='#1e88e5';">Show</span>
+                <div id="password-strength" style="margin-top: 8px; font-size: 14px; color: #555;"></div>
+            </div>
+            <div style="text-align: left; position: relative;">
+                <label for="confirm_password" style="color: #333; font-size: 16px; font-weight: 600; display: block; margin-bottom: 8px;">Confirm Password</label>
+                <input type="password" id="confirm_password" name="confirm_password" required style="width: 100%; padding: 12px; font-size: 16px; border: 2px solid #90caf9; border-radius: 8px; outline: none; transition: border-color 0.3s, transform 0.3s; box-sizing: border-box;" onfocus="this.style.borderColor='#1e88e5'; this.style.transform='scale(1.02)';" onblur="this.style.borderColor='#90caf9'; this.style.transform='scale(1)';">
+                <span onclick="togglePassword('confirm_password')" style="position: absolute; right: 10px; top: 50px; cursor: pointer; color: #1e88e5; font-size: 14px; transition: color 0.3s;" onmouseover="this.style.color='#1565c0';" onmouseout="this.style.color='#1e88e5';">Show</span>
+                <div id="confirm-password-error" style="margin-top: 8px; font-size: 14px; color: #e53935;"></div>
+            </div>
+            <button type="submit" style="background: #1e88e5; color: white; padding: 14px; font-size: 18px; border: none; border-radius: 8px; cursor: pointer; transition: background 0.3s, transform 0.3s;" onmouseover="this.style.background='#1565c0'; this.style.transform='scale(1.05)';" onmouseout="this.style.background='#1e88e5'; this.style.transform='scale(1)';">Register</button>
+        </form>
+        <p style="margin-top: 20px; color: #555; font-size: 14px; animation: fadeIn 1.5s ease-in-out;">Already have an account? <a href="/login" style="color: #1e88e5; text-decoration: none; font-weight: 600; transition: color 0.3s;" onmouseover="this.style.color='#1565c0';" onmouseout="this.style.color='#1e88e5';">Login here</a></p>
+    </div>
+
+    <!-- Inline JavaScript for Password Toggle and Validation -->
+    <script>
+        function togglePassword(fieldId) {
+            const passwordInput = document.getElementById(fieldId);
+            const toggleText = passwordInput.nextElementSibling;
+            if (passwordInput.type === 'password') {
+                passwordInput.type = 'text';
+                toggleText.textContent = 'Hide';
+            } else {
+                passwordInput.type = 'password';
+                toggleText.textContent = 'Show';
+            }
+        }
+
+        
+
+        function validateEmail() {
+            const email = document.getElementById('email').value;
+            const emailError = document.getElementById('email-error');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                emailError.textContent = 'Please enter a valid email address.';
+                return false;
+            } else {
+                emailError.textContent = '';
+                return true;
+            }
+        }
+
+        function validateMobile() {
+            const mobile = document.getElementById('mobile').value;
+            const mobileError = document.getElementById('mobile-error');
+            const mobileRegex = /^\d{10}$/;
+            if (!mobileRegex.test(mobile)) {
+                mobileError.textContent = 'Mobile number must be exactly 10 digits.';
+                return false;
+            } else {
+                mobileError.textContent = '';
+                return true;
+            }
+        }
+
+        function validateBloodGroup() {
+            const bloodGroup = document.getElementById('blood_group').value;
+            const bloodGroupError = document.getElementById('blood-group-error');
+            if (!bloodGroup) {
+                bloodGroupError.textContent = 'Please select a blood group.';
+                return false;
+            } else {
+                bloodGroupError.textContent = '';
+                return true;
+            }
+        }
+
+        function validateAge() {
+            const age = document.getElementById('age').value;
+            const ageError = document.getElementById('age-error');
+            if (age < 5 || age > 120) {
+                ageError.textContent = 'Age must be between 5 and 120.';
+                return false;
+            } else {
+                ageError.textContent = '';
+                return true;
+            }
+        }
+
+        function validateGender() {
+            const gender = document.getElementById('gender').value;
+            const genderError = document.getElementById('gender-error');
+            if (!gender) {
+                genderError.textContent = 'Please select a gender.';
+                return false;
+            } else {
+                genderError.textContent = '';
+                return true;
+            }
+        }
+
+        function checkPasswordStrength() {
+            const password = document.getElementById('password').value;
+            const strengthDiv = document.getElementById('password-strength');
+            const minLength = 8;
+            const hasNumber = /\d/.test(password);
+            const hasSpecialChar = /[!@#$%^&*(),.?":{}|<>]/.test(password);
+            const hasUpperCase = /[A-Z]/.test(password);
+
+            if (password.length === 0) {
+                strengthDiv.textContent = '';
+                strengthDiv.style.color = '#555';
+            } else if (password.length < minLength) {
+                strengthDiv.textContent = 'Password too short (minimum 8 characters)';
+                strengthDiv.style.color = '#e53935';
+            } else if (!hasNumber || !hasSpecialChar || !hasUpperCase) {
+                strengthDiv.textContent = 'Password must include numbers, special characters, and at least one uppercase letter';
+                strengthDiv.style.color = '#e53935';
+            } else {
+                strengthDiv.textContent = 'Password strength: Strong';
+                strengthDiv.style.color = '#43a047';
+            }
+            return hasNumber && hasSpecialChar && hasUpperCase && password.length >= minLength;
+        }
+
+        function validateConfirmPassword() {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirm_password').value;
+            const confirmPasswordError = document.getElementById('confirm-password-error');
+            if (password !== confirmPassword) {
+                confirmPasswordError.textContent = 'Passwords do not match!';
+                return false;
+            } else {
+                confirmPasswordError.textContent = '';
+                return true;
+            }
+        }
+
+        // Real-time validation on input
+        document.getElementById('username').addEventListener('input', validateUsername);
+        document.getElementById('email').addEventListener('input', validateEmail);
+        document.getElementById('mobile').addEventListener('input', validateMobile);
+        document.getElementById('blood_group').addEventListener('change', validateBloodGroup);
+        document.getElementById('age').addEventListener('input', validateAge);
+        document.getElementById('gender').addEventListener('change', validateGender);
+        document.getElementById('confirm_password').addEventListener('input', validateConfirmPassword);
+
+        function validateForm() {
+            const isEmailValid = validateEmail();
+            const isMobileValid = validateMobile();
+            const isBloodGroupValid = validateBloodGroup();
+            const isAgeValid = validateAge();
+            const isGenderValid = validateGender();
+            const isPasswordValid = checkPasswordStrength();
+            const isConfirmPasswordValid = validateConfirmPassword();
+
+            if (!isUsernameValid || !isEmailValid || !isMobileValid || !isBloodGroupValid || !isAgeValid || !isGenderValid || !isPasswordValid || !isConfirmPasswordValid) {
+                alert('Please correct the errors in the form before submitting.');
+                return false;
+            }
+            return true;
+        }
+    </script>
+
+    <!-- Inline CSS for Animations and Responsiveness -->
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideInFromTop {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        @keyframes floatStethoscope {
+            0% { transform: translateY(0); }
+            50% { transform: translateY(-10px) rotate(5deg); }
+            100% { transform: translateY(0); }
+        }
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            div[style*='max-width: 400px'] {
+                padding: 20px;
+                max-width: 90%;
+            }
+            h2 {
+                font-size: 24px;
+            }
+            button {
+                font-size: 16px;
+                padding: 12px;
+            }
+            input, select {
+                font-size: 14px;
+                padding: 10px;
+            }
+            span[onclick] {
+                top: 48px;
+                font-size: 12px;
+            }
+            div[style*='width: 60px'] {
+                width: 50px;
+                height: 50px;
+            }
+            div[style*='width: 40px'] {
+                width: 32px;
+                height: 32px;
+                top: 8px;
+                left: 8px;
+            }
+            div[style*='width: 20px'][style*='height: 50px'] {
+                width: 16px;
+                height: 40px;
+                top: 24px;
+                left: 24px;
+            }
+            div[style*='width: 20px'][style*='height: 20px'] {
+                width: 16px;
+                height: 16px;
+                top: 32px;
+                left: 36px;
+            }
+        }
+        @media (max-width: 400px) {
+            div[style*='max-width: 400px'] {
+                padding: 15px;
+            }
+            h2 {
+                font-size: 20px;
+                margin-bottom: 20px;
+            }
+            button {
+                font-size: 14px;
+                padding: 10px;
+            }
+            div[style*='width: 60px'] {
+                width: 40px;
+                height: 40px;
+                top: 10px;
+                left: 10px;
+            }
+            div[style*='width: 40px'] {
+                width: 24px;
+                height: 24px;
+                top: 6px;
+                left: 6px;
+            }
+            div[style*='width: 20px'][style*='height: 50px'] {
+                width: 12px;
+                height: 30px;
+                top: 18px;
+                left: 18px;
+            }
+            div[style*='width: 20px'][style*='height: 20px'] {
+                width: 12px;
+                height: 12px;
+                top: 24px;
+                left: 27px;
+            } 
+        }
+    </style>
+</body>
+</html>

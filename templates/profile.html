@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - {{ user.username }}</title>
+    <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/387/387569.png">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Dark background */
+        }
+        /* Hide the default file input button */
+        input[type="file"] {
+            display: none;
+        }
+        .form-input {
+            background-color: #374151;
+            border-color: #4b5563;
+            color: #f9fafb;
+            padding: 0.5rem 0.75rem;
+        }
+        .form-input:focus {
+            --tw-ring-color: #6366f1;
+            border-color: #6366f1;
+        }
+        /* Simple animation for showing/hiding edit view */
+        #edit-view {
+            transition: opacity 0.3s ease-in-out, visibility 0.3s;
+        }
+    </style>
+</head>
+<body class="text-gray-200">
+    <div class="container mx-auto p-4 md:p-8">
+
+        <!-- Back to Dashboard Link -->
+        <div class="max-w-4xl mx-auto mb-4">
+            <a href="{{ url_for('dashboard') }}" class="inline-flex items-center gap-2 text-indigo-400 hover:text-indigo-300 transition-colors group">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 transition-transform group-hover:-translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+                </svg>
+                Back to Dashboard
+            </a>
+        </div>
+
+        <div class="bg-gray-800/60 backdrop-blur-lg border border-gray-700 rounded-xl shadow-2xl p-6 md:p-8 max-w-4xl mx-auto">
+            
+            <form action="/profile" method="POST" enctype="multipart/form-data">
+                <!-- Profile Header -->
+                <div class="flex flex-col md:flex-row items-center gap-6 mb-8">
+                    <div class="relative">
+                        <!-- Profile Image from DB -->
+                        <img id="profile-image-preview" src="https://t3.ftcdn.net/jpg/06/19/26/46/360_F_619264680_x2PBdGLF54sFe7kTBtAvZnPyXgvaRw0Y.jpg" alt="Profile Picture" class="w-32 h-32 rounded-full object-cover border-4 border-gray-600">
+                        
+                        <!-- Upload Button (Edit Mode Only) -->
+                        <label for="profile_image_input" id="upload-button" class="hidden absolute -bottom-2 -right-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-full p-2 cursor-pointer transition transform hover:scale-110">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" /></svg>
+                        </label>
+                        <input type="file" name="profile_image" id="profile_image_input" accept="image/*" onchange="previewImage(event)">
+                    </div>
+                    <div class="text-center md:text-left">
+                        <h2 class="text-3xl font-bold text-white">{{ user.username }}</h2>
+                        <p class="text-gray-400" id="email-display">{{ user.email }}</p>
+                    </div>
+                </div>
+
+                <!-- Profile Details Section -->
+                <div class="space-y-8">
+                    <h3 class="text-xl font-semibold text-gray-300 border-b border-gray-700 pb-2">Personal Information</h3>
+
+                    <!-- Display View -->
+                    <div id="display-view" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <div><label class="block text-sm font-medium text-gray-500">Email</label><p class="text-lg text-gray-200">{{ user.email or 'Not set' }}</p></div>
+                        <div><label class="block text-sm font-medium text-gray-500">Mobile</label><p class="text-lg text-gray-200">{{ user.mobile or 'Not set' }}</p></div>
+                        <div><label class="block text-sm font-medium text-gray-500">Age</label><p class="text-lg text-gray-200">{{ user.age or 'Not set' }}</p></div>
+                        <div><label class="block text-sm font-medium text-gray-500">Gender</label><p class="text-lg text-gray-200">{{ user.gender or 'Not set' }}</p></div>
+                        <div><label class="block text-sm font-medium text-gray-500">Blood Group</label><p class="text-lg text-gray-200">{{ user.blood_group or 'Not set' }}</p></div>
+                        <div><label class="block text-sm font-medium text-gray-500">Height</label><p class="text-lg text-gray-200">{{ user.height or 'Not set' }}{% if user.height %} cm{% endif %}</p></div>
+                        <div><label class="block text-sm font-medium text-gray-500">Weight</label><p class="text-lg text-gray-200">{{ user.weight or 'Not set' }}{% if user.weight %} kg{% endif %}</p></div>
+                    </div>
+
+                    <!-- Edit View -->
+                    <div id="edit-view" class="hidden">
+                        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                            <!-- Email -->
+                            <div><label for="email" class="block text-sm font-medium text-gray-400">Email</label><input type="email" name="email" value="{{ user.email }}" class="mt-1 block w-full rounded-md shadow-sm form-input"></div>
+                            <!-- Mobile -->
+                            <div><label for="mobile" class="block text-sm font-medium text-gray-400">Mobile</label><input type="text" name="mobile" value="{{ user.mobile }}" class="mt-1 block w-full rounded-md shadow-sm form-input"></div>
+                            <!-- Age -->
+                            <div><label for="age" class="block text-sm font-medium text-gray-400">Age</label><input type="number" name="age" value="{{ user.age }}" class="mt-1 block w-full rounded-md shadow-sm form-input"></div>
+                            <!-- Gender -->
+                            <div>
+                                <label for="gender" class="block text-sm font-medium text-gray-400">Gender</label>
+                                <select name="gender" class="mt-1 block w-full rounded-md shadow-sm form-input">
+                                    <option {% if user.gender == 'Male' %}selected{% endif %}>Male</option><option {% if user.gender == 'Female' %}selected{% endif %}>Female</option><option {% if user.gender == 'Other' %}selected{% endif %}>Other</option>
+                                </select>
+                            </div>
+                            <!-- Blood Group -->
+                            <div>
+                                <label for="blood_group" class="block text-sm font-medium text-gray-400">Blood Group</label>
+                                <select name="blood_group" class="mt-1 block w-full rounded-md shadow-sm form-input">
+                                    <option {% if not user.blood_group %}selected{% endif %} disabled>Select...</option>
+                                    <option {% if user.blood_group == 'A+' %}selected{% endif %}>A+</option><option {% if user.blood_group == 'A-' %}selected{% endif %}>A-</option>
+                                    <option {% if user.blood_group == 'B+' %}selected{% endif %}>B+</option><option {% if user.blood_group == 'B-' %}selected{% endif %}>B-</option>
+                                    <option {% if user.blood_group == 'AB+' %}selected{% endif %}>AB+</option><option {% if user.blood_group == 'AB-' %}selected{% endif %}>AB-</option>
+                                    <option {% if user.blood_group == 'O+' %}selected{% endif %}>O+</option><option {% if user.blood_group == 'O-' %}selected{% endif %}>O-</option>
+                                </select>
+                            </div>
+                             <!-- Height -->
+                            <div><label for="height" class="block text-sm font-medium text-gray-400">Height (cm)</label><input type="number" step="0.01" name="height" value="{{ user.height }}" class="mt-1 block w-full rounded-md shadow-sm form-input"></div>
+                            <!-- Weight -->
+                            <div><label for="weight" class="block text-sm font-medium text-gray-400">Weight (kg)</label><input type="number" step="0.01" name="weight" value="{{ user.weight }}" class="mt-1 block w-full rounded-md shadow-sm form-input"></div>
+                        </div>
+
+                        <!-- Password Change Section -->
+                        <div class="mt-8">
+                            <h3 class="text-xl font-semibold text-gray-300 border-b border-gray-700 pb-2">Change Password</h3>
+                            <p class="text-sm text-gray-500 mt-2">Leave blank to keep your current password.</p>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
+                                <div><label for="password" class="block text-sm font-medium text-gray-400">New Password</label><input type="password" name="password" placeholder="••••••••" class="mt-1 block w-full rounded-md shadow-sm form-input"></div>
+                                <div><label for="confirm_password" class="block text-sm font-medium text-gray-400">Confirm New Password</label><input type="password" name="confirm_password" placeholder="••••••••" class="mt-1 block w-full rounded-md shadow-sm form-input"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div id="action-buttons" class="mt-10 text-center space-x-4">
+                    <button type="button" id="edit-btn" class="bg-indigo-600 text-white px-8 py-2.5 rounded-lg hover:bg-indigo-700 transition-all duration-300 font-semibold">Edit Profile</button>
+                    <button type="submit" id="save-btn" class="hidden bg-green-600 text-white px-8 py-2.5 rounded-lg hover:bg-green-700 transition-all duration-300 font-semibold">Save Changes</button>
+                    <button type="button" id="cancel-btn" class="hidden bg-gray-500 text-white px-8 py-2.5 rounded-lg hover:bg-gray-600 transition-all duration-300 font-semibold">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const displayView = document.getElementById('display-view');
+        const editView = document.getElementById('edit-view');
+        const editBtn = document.getElementById('edit-btn');
+        const saveBtn = document.getElementById('save-btn');
+        const cancelBtn = document.getElementById('cancel-btn');
+        const uploadButton = document.getElementById('upload-button');
+
+        function toggleEditMode(isEditing) {
+            displayView.classList.toggle('hidden', isEditing);
+            editView.classList.toggle('hidden', !isEditing);
+            editBtn.classList.toggle('hidden', isEditing);
+            saveBtn.classList.toggle('hidden', !isEditing);
+            cancelBtn.classList.toggle('hidden', !isEditing);
+            uploadButton.classList.toggle('hidden', !isEditing);
+        }
+
+        editBtn.addEventListener('click', () => toggleEditMode(true));
+        cancelBtn.addEventListener('click', () => toggleEditMode(false));
+
+        function previewImage(event) {
+            if (event.target.files && event.target.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('profile-image-preview').src = e.target.result;
+                };
+                reader.readAsDataURL(event.target.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>
